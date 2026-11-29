@@ -59,10 +59,23 @@
   .tile p { color: var(--muted); font-size: .95rem; line-height: 1.5; }
   .badge { display:inline-block; margin-left:8px; padding:2px 10px; border-radius:999px; background:rgba(79,140,255,.15); color:var(--accent); font-size:.72rem; font-weight:600; vertical-align:middle; text-transform:uppercase; letter-spacing:.4px; }
   .cta { color: var(--accent); font-weight: 600; font-size: .9rem; margin-top: auto; }
+  .tabs { display: flex; gap: 12px; margin-bottom: 32px; }
+  .tab {
+    padding: 10px 26px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card); color: var(--muted); font-weight: 600; font-size: .95rem;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .day-label { width: 100%; color: var(--muted); font-size: 1rem; font-weight: 700; margin-top: 8px; }
 </style>
 </head>
 <body>
   <h1>☁️ Ресурсы-ссылки по нейросетям</h1>
+  <div class="tabs">
+    <button class="tab active" id="tab-links" onclick="showTab('links')">🔗 Ссылки</button>
+    <button class="tab" id="tab-present" onclick="showTab('present')">📊 Презентации</button>
+  </div>
+  <section id="sec-links">
   <div class="grid">
   <a class="tile" href="https://chat.qwen.ai" target="_blank" rel="noopener">
     <div class="logo"><span class="emoji">🤖</span></div>
@@ -125,5 +138,38 @@
       <span class="cta">Перейти →</span>
     </a>
   </div>
+  </section>
+  <section id="sec-present" hidden>
+    <div class="grid">
+      <div class="day-label">3 день</div>
+      <a class="tile" href="presentations/3%20день/Генерация_идей_и_гипотез.pdf" target="_blank" rel="noopener">
+        <div class="logo"><span class="emoji">📊</span></div>
+        <h2>Генерация идей и гипотез</h2>
+        <p>Презентация третьего дня: как придумывать и проверять идеи для нейросетевых проектов.</p>
+        <span class="cta">Открыть PDF →</span>
+      </a>
+      <div class="day-label">4 день</div>
+      <a class="tile" href="presentations/4%20день/Структурируем_хаос.pdf" target="_blank" rel="noopener">
+        <div class="logo"><span class="emoji">🗂️</span></div>
+        <h2>Структурируем хаос</h2>
+        <p>Презентация четвёртого дня: наводим порядок в задачах и материалах.</p>
+        <span class="cta">Открыть PDF →</span>
+      </a>
+      <a class="tile" href="presentations/4%20день/Создаём_структуры.pdf" target="_blank" rel="noopener">
+        <div class="logo"><span class="emoji">🏗️</span></div>
+        <h2>Создаём структуры</h2>
+        <p>Презентация четвёртого дня: строим структуры для работы с нейросетями.</p>
+        <span class="cta">Открыть PDF →</span>
+      </a>
+    </div>
+  </section>
+  <script>
+    function showTab(name) {
+      document.getElementById('sec-links').hidden = name !== 'links';
+      document.getElementById('sec-present').hidden = name !== 'present';
+      document.getElementById('tab-links').classList.toggle('active', name === 'links');
+      document.getElementById('tab-present').classList.toggle('active', name === 'present');
+    }
+  </script>
 </body>
 </html>
