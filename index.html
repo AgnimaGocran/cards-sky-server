@@ -66,7 +66,7 @@
     cursor: pointer; transition: all .15s ease;
   }
   .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .day-label { width: 100%; color: var(--muted); font-size: 1rem; font-weight: 700; margin-top: 8px; }
+  .day-title { width: 100%; color: var(--text); font-size: 1.15rem; font-weight: 700; margin: 8px 0 4px; text-align: left; }
 </style>
 </head>
 <body>
@@ -140,15 +140,17 @@
   </div>
   </section>
   <section id="sec-present" hidden>
+    <h3 class="day-title">3 день</h3>
     <div class="grid">
-      <div class="day-label">3 день</div>
       <a class="tile" href="presentations/3%20день/Генерация_идей_и_гипотез.pdf" target="_blank" rel="noopener">
         <div class="logo"><span class="emoji">📊</span></div>
         <h2>Генерация идей и гипотез</h2>
         <p>Презентация третьего дня: как придумывать и проверять идеи для нейросетевых проектов.</p>
         <span class="cta">Открыть PDF →</span>
       </a>
-      <div class="day-label">4 день</div>
+    </div>
+    <h3 class="day-title">4 день</h3>
+    <div class="grid">
       <a class="tile" href="presentations/4%20день/Структурируем_хаос.pdf" target="_blank" rel="noopener">
         <div class="logo"><span class="emoji">🗂️</span></div>
         <h2>Структурируем хаос</h2>
